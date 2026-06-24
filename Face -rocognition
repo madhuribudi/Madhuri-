@@ -1,0 +1,111 @@
+from datetime import datetime
+import csv
+import os
+
+ATTENDANCE_FILE = "attendance.csv"
+
+def mark_attendance():
+    name = input("Enter student name: ").strip()
+
+    if not name:
+        print("Name cannot be empty.")
+        return
+
+    date = datetime.now().strftime("%Y-%m-%d")
+    time = datetime.now().strftime("%H:%M:%S")
+
+    already_marked = False
+
+    if os.path.exists(ATTENDANCE_FILE):
+        with open(ATTENDANCE_FILE, "r", newline="") as file:
+            reader = csv.reader(file)
+            next(reader, None)
+
+            for row in reader:
+                if row and row[0] == name and row[1] == date:
+                    already_marked = True
+                    break
+
+    if already_marked:
+        print(f"{name} is already marked present today.")
+    else:
+        file_exists = os.path.exists(ATTENDANCE_FILE)
+
+        with open(ATTENDANCE_FILE, "a", newline="") as file:
+            writer = csv.writer(file)
+
+            if not file_exists:
+                writer.writerow(["Name", "Date", "Time"])
+
+            writer.writerow([name, date, time])
+
+        print(f"Attendance marked for {name}.")
+
+while True:
+    print("\n1. Mark Attendance")
+    print("2. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        mark_attendance()
+    elif choice == "2":
+        print("Exiting...")
+        break
+    else:
+        print("Invalid choice.")from datetime import datetime
+import csv
+import os
+
+ATTENDANCE_FILE = "attendance.csv"
+
+def mark_attendance():
+    name = input("Enter student name: ").strip()
+
+    if not name:
+        print("Name cannot be empty.")
+        return
+
+    date = datetime.now().strftime("%Y-%m-%d")
+    time = datetime.now().strftime("%H:%M:%S")
+
+    already_marked = False
+
+    if os.path.exists(ATTENDANCE_FILE):
+        with open(ATTENDANCE_FILE, "r", newline="") as file:
+            reader = csv.reader(file)
+            next(reader, None)
+
+            for row in reader:
+                if row and row[0] == name and row[1] == date:
+                    already_marked = True
+                    break
+
+    if already_marked:
+        print(f"{name} is already marked present today.")
+    else:
+        file_exists = os.path.exists(ATTENDANCE_FILE)
+
+        with open(ATTENDANCE_FILE, "a", newline="") as file:
+            writer = csv.writer(file)
+
+            if not file_exists:
+                writer.writerow(["Name", "Date", "Time"])
+
+            writer.writerow([name, date, time])
+
+        print(f"Attendance marked for {name}.")
+
+while True:
+    print("\n1. Mark Attendance")
+    print("2. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        mark_attendance()
+    elif choice == "2":
+        print("Exiting...")
+        break
+    else:
+        print("Invalid choice.")
